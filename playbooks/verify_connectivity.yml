@@ -1,0 +1,12 @@
+---
+- name: Verify Connectivity
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Ping all hosts to verify connectivity
+      ansible.builtin.ping:
+      register: ping_result
+    
+    - name: Display ping results
+      debug:
+        var: ping_result
