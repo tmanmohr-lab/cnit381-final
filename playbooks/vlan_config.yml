@@ -1,0 +1,56 @@
+---
+- name: Configure VLANs and Trunks
+  hosts: switches
+  gather_facts: no
+
+  tasks:
+
+    - name: Create VLAN 20 DATA
+      cisco.ios.ios_config:
+        parents: vlan 20
+        lines:
+          - name DATA
+
+    - name: Create VLAN 30 GUEST
+      cisco.ios.ios_config:
+        parents: vlan 30
+        lines:
+          - name GUEST
+
+    - name: Create VLAN 100 MANAGEMENT
+      cisco.ios.ios_config:
+        parents: vlan 100
+        lines:
+          - name MANAGEMENT
+
+    # Switch1
+    - name: Configure Switch1 trunk to Router1
+      cisco.ios.ios_config:
+        parents: interface GigabitEthernet1/0/1
+        lines:
+          - description Trunk to Router1
+          - switchport mode trunk
+          - switchport trunk allowed vlan 20,30
+          - no shutdown
+      when: inventory_hostname == "switch1"
+
+    - name: Configure Switch1 trunk to Switch2
+      cisco.ios.ios_config:
+        parents: interface GigabitEthernet1/0/3
+        lines:
+          - description Trunk to Switch2
+          - switchport mode trunk
+          - switchport trunk allowed vlan 20,30,100
+          - no shutdown
+      when: inventory_hostname == "switch1"
+
+    # Switch2
+    - name: Configure Switch2 trunk to Switch1
+      cisco.ios.ios_config:
+        parents: interface GigabitEthernet1/0/3
+        lines:
+          - description Trunk to Switch1
+          - switchport mode trunk
+          - switchport trunk allowed vlan 20,30,100
+          - no shutdown
+      when: inventory_hostname == "switch2"
