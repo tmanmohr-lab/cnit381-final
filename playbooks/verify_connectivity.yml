@@ -1,12 +1,13 @@
 ---
-- name: Verify Connectivity
-  hosts: all
-  gather_facts: no
+- name: Verify access to all five IOS XE devices
+  hosts: network
+  gather_facts: false
   tasks:
-    - name: Ping all hosts to verify connectivity
-      ansible.builtin.ping:
-      register: ping_result
-    
-    - name: Display ping results
-      debug:
-        var: ping_result
+    - name: Gather minimum IOS facts
+      cisco.ios.ios_facts:
+        gather_subset:
+          - min
+
+    - name: Display device identity
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} reachable"
