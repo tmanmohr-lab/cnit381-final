@@ -1,0 +1,114 @@
+R1
+enable
+configure terminal
+hostname r1
+ip domain-name lab.final
+username cisco privilege 15 password cisco
+enable secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+interface GigabitEthernet0/0/0
+ ip address 192.168.100.1 255.255.255.0
+ no shutdown
+ exit
+end
+write memory
+R2
+enable
+configure terminal
+hostname r2
+ip domain-name lab.final
+username cisco privilege 15 password cisco
+enable secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+interface GigabitEthernet0/0/0
+ ip address 192.168.100.2 255.255.255.0
+ no shutdown
+ exit
+end
+write memory
+
+R3
+enable
+configure terminal
+hostname r3
+ip domain-name lab.final
+username cisco privilege 15 password cisco
+enable secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+interface GigabitEthernet0/0/0
+ ip address 192.168.100.3 255.255.255.0
+ no shutdown
+ exit
+end
+write memory
+
+S1
+enable
+configure terminal
+hostname s1
+ip domain-name lab.final
+username cisco privilege 15 password cisco
+enable secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+vlan 100
+ name Management
+ exit
+interface vlan 100
+ ip address 192.168.100.4 255.255.255.0
+ no shutdown
+ exit
+interface range GigabitEthernet1/0/20-24
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+end
+write memory
+
+S2
+enable
+configure terminal
+hostname s2
+ip domain-name lab.final
+username cisco privilege 15 password cisco
+enable secret cisco
+crypto key generate rsa general-keys modulus 2048
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+vlan 100
+ name Management
+ exit
+interface vlan 100
+ ip address 192.168.100.5 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/0/24
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+end
+write memory
+
