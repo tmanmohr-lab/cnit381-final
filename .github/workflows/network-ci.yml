@@ -1,4 +1,4 @@
-name: Network Config Pipeline
+name: Config Pipeline
 
 on:
   push:
@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
       - name: Install tools
         run: python3 -m pip install -r config-pipeline/requirements.txt
 
