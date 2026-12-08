@@ -1,1 +1,12 @@
+---
+- name: Back Up All Device Configurations
+  hosts: all
+  gather_facts: no
 
+  tasks:
+    - name: Back up running configuration
+      cisco.ios.ios_config:
+        backup: yes
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}.cfg"
