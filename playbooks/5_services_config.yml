@@ -14,19 +14,3 @@
       cisco.ios.ios_config:
         lines:
           - logging buffered 16384
-
----
-- name: Configure NTP and logging on all five devices
-  hosts: network
-  gather_facts: false
-
-  tasks:
-    - name: Configure NTP server
-      cisco.ios.ios_config:
-        lines:
-          - ntp server 216.239.35.0
-
-    - name: Configure buffered logging
-      cisco.ios.ios_config:
-        lines:
-          - logging buffered 16384
