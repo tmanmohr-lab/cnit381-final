@@ -10,8 +10,9 @@ Run these commands before using ansible playbook commands.
 
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-ansible-galaxy collection install ansible.netcommon cisco.ios
+pip install ansible
+pip install ansible-pylibssh
+ansible-galaxy collection install cisco.ios
 export NETWORK_USER='cisco'
 export NETWORK_PASSWORD='cisco'
 export ENABLE_PASSWORD='cisco'
