@@ -1,0 +1,20 @@
+GET https://192.168.100.4/restconf/data/ietf-interfaces:interfaces
+user: cisco
+password: cisco
+ContentType: application/yang-data+json
+Accept: application/yang-data+json
+
+PUT https://192.168.100.4/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
+user: cisco
+password: cisco
+ContentType: application/yang-data+json
+Accept: application/yang-data+json
+payload:
+{
+    "name": "Loopback10",
+    "type": "iana-if-type:softwareLoopback", 
+    "enabled": true, 
+    "ietf-ip:ipv4": {
+        "address": [{"ip": "10.10.10.10", "netmask": "255.255.255.255"}]
+    }
+}
