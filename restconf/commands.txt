@@ -11,7 +11,7 @@ ContentType: application/yang-data+json
 Accept: application/yang-data+json
 payload:
 {
-    "name": "Loopback10",
+    "name": "Loopback1",
     "type": "iana-if-type:softwareLoopback", 
     "enabled": true, 
     "ietf-ip:ipv4": {
